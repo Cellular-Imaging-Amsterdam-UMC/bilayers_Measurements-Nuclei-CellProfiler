@@ -32,10 +32,10 @@ One input folder holding, for each image, three files (OME-Zarr or TIFF, as the 
   image both masks, named `<image name><suffix>`.
 - Every file **without `Mask` in its name** is taken as an image to measure, so the suffixes must
   contain `Mask`.
-- 2D only: one Z plane and one time point per image.
-- OME-Zarr is converted to TIFF for CellProfiler. A multi-channel image is then written as a
-  channel-interleaved TIFF (RGB for 3 channels; 2 channels get an empty third), the form this
-  pipeline reads as one colour image (see [generated-notes.md](generated-notes.md)).
+- 2D only: one Z plane and one time point per image (stacks are refused).
+- OME-Zarr is converted to TIFF for CellProfiler. The TIFFs are then written as plain 2D TIFFs, a
+  multi-channel image channel-interleaved (RGB for 3 channels; 2 channels get an empty third), the
+  form this pipeline reads as one colour image (see [generated-notes.md](generated-notes.md)).
 
 ## Parameters
 

@@ -103,9 +103,9 @@ everything else was checked on the test run (synthetic data, 2 images x 6 nuclei
   except the run-dependent columns (`ExecutionTime_*`, paths, URLs, file names, MD5 digests,
   `ImageSet_ImageSet`).
 - **Caveats:** `FileName_OG` and the paths are those inside the container: a multi-channel image is
-  given to CellProfiler as `<image name>.tif` (written channel-interleaved by `wrapper.py`), a
-  converted mask as `<mask name>.ome.tiff`; match them to the input images by name without the
-  extension.
+  given to CellProfiler as `<image name>.tif` (rewritten as a plain, channel-interleaved TIFF by
+  `wrapper.py`), a mask as `<mask name>.tif` (seen: `synthetic_0.tif`, `synthetic_0_Nuclei_Mask.tif`,
+  also for OME-Zarr input); match them to the input images by name without the extension.
 
 ### Experiment — `Experiment.csv` (CSV, key/value)
 - **Content:** `Key,Value` rows: `CellProfiler_Version` (4.2.6), `ChannelType_*`, `Pipeline_Pipeline`

@@ -28,8 +28,9 @@ algorithm_folder_name: "Measurements-Nuclei-CellProfiler"
 exec_function:
   name: "generate_cli_command"
   # the original BIAFLOWS wrapper inside the container, with CellProfiler's Python; wrapper.py
-  # (the entrypoint) calls it BIAFLOWS-style (--infolder --outfolder --gtfolder --local -nmc --<name> <value>)
-  cli_command: "/opt/venv/bin/python /app/biaflows/wrapper.py --descriptor /app/biaflows/descriptor.json"
+  # (the entrypoint) calls it BIAFLOWS-style (--descriptor <generated from this file> --infolder --outfolder
+  # --gtfolder --local -nmc --<name> <value>)
+  cli_command: "/opt/venv/bin/python /app/biaflows/wrapper.py"
   hidden_args:
 
 inputs:
