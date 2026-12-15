@@ -1,0 +1,3 @@
+bilayers-auto-container[test] @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.2.0
+# tests/make_test_data.py
+scipy

@@ -1,0 +1,6 @@
+# shell scripts must keep LF to run in bash (also on Windows checkouts)
+*.sh text eol=lf
+# the original workflow files, byte for byte as in its repository
+biaflows/* text eol=lf
+# test data (reference-run tables, images), byte for byte
+tests/data/** -text

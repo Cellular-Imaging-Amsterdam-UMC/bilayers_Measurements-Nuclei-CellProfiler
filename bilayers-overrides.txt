@@ -1,0 +1,7 @@
+# uv overrides for the bilayers_auto environment (/opt/bilayers) in this image.
+# CellProfiler 4.2.6's base image is Ubuntu 18.04 (glibc 2.27). biomero-converter (OME-Zarr <-> TIFF
+# conversion) depends on openslide-bin, which only has wheels for glibc >= 2.28 and cannot be built
+# from source; it is only imported to read MIRAX (.mrxs) whole-slide images, never for the OME-Zarr
+# and TIFF images this workflow converts. Leave it out (installed with --only-binary :all:, so every
+# other package is a wheel that runs on glibc 2.27).
+openslide-bin ; sys_platform == "never"

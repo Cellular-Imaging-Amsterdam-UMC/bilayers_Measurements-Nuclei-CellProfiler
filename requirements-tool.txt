@@ -1,0 +1,39 @@
+# Dependencies of the original BIAFLOWS wrapper, installed into CellProfiler's own environment
+# (/opt/venv of docker.io/cellprofiler/cellprofiler:4.2.6) with `pip install --no-deps`.
+# Exactly the packages the published original image
+# (cellularimagingcf/w_measurements-nuclei-cellprofiler:v1.0.1) added to or changed in that base
+# image (`pip freeze` of both): the Cytomine client v2.7.3 and BIAFLOWS utilities v0.10.0 at their
+# tag commits, as in the original Dockerfile, with the versions of their dependencies that image had.
+affine==2.4.0
+attrs==25.3.0
+CacheControl==0.14.2
+click==8.1.8
+click-plugins==1.1.1.2
+cligj==0.7.2
+et_xmlfile==2.0.0
+importlib_metadata==8.5.0
+lazy_loader==0.4
+llvmlite==0.41.1
+msgpack==1.1.1
+numba==0.58.1
+opencv-python-headless==4.9.0.80
+openpyxl==3.1.5
+pandas==2.0.3
+pillow==10.4.0
+pytz==2026.2
+rasterio==1.3.11
+requests-toolbelt==1.0.0
+scikit-image==0.21.0
+shapely==2.0.4
+skan==0.11.1
+sldc==1.4.2
+snuggs==1.4.7
+tifffile==2023.7.10
+toolz==1.0.0
+tqdm==4.67.3
+tzdata==2026.2
+zipp==3.20.2
+# v2.7.3
+Cytomine-Python-Client @ git+https://github.com/cytomine-uliege/Cytomine-python-client@fe056aedf6a5fc124d4e0bec388eab28ef4cc127
+# v0.10.0
+BIAflows-Utilities @ git+https://github.com/TorecLuik/biaflows-utilities@dff7ea79a7b5070830c25f0b476b654dc88443e4

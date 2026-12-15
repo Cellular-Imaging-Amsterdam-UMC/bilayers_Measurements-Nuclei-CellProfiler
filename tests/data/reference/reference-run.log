@@ -1,0 +1,30 @@
+Times reported are CPU and Wall-clock times for each module
+Tue Dec 15 17:35:22 2026: Image # 1, module Images # 1: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module Metadata # 2: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module NamesAndTypes # 3: CPU_time = 0.72 secs, Wall_time = 0.20 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module Groups # 4: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module ColorToGray # 5: CPU_time = 0.01 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module MaskObjects # 6: CPU_time = 0.01 secs, Wall_time = 0.01 secs
+Tue Dec 15 17:35:22 2026: Image # 1, module MeasureObjectIntensity # 7: CPU_time = 0.28 secs, Wall_time = 0.18 secs
+Tue Dec 15 17:35:23 2026: Image # 1, module MeasureObjectSizeShape # 8: CPU_time = 0.37 secs, Wall_time = 0.38 secs
+Tue Dec 15 17:35:23 2026: Image # 1, module RelateObjects # 9: CPU_time = 0.21 secs, Wall_time = 0.20 secs
+Tue Dec 15 17:35:23 2026: Image # 1, module ExportToSpreadsheet # 10: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module Images # 1: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module Metadata # 2: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module NamesAndTypes # 3: CPU_time = 0.35 secs, Wall_time = 0.23 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module Groups # 4: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module ColorToGray # 5: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module MaskObjects # 6: CPU_time = 0.01 secs, Wall_time = 0.01 secs
+Tue Dec 15 17:35:23 2026: Image # 2, module MeasureObjectIntensity # 7: CPU_time = 0.20 secs, Wall_time = 0.19 secs
+Tue Dec 15 17:35:24 2026: Image # 2, module MeasureObjectSizeShape # 8: CPU_time = 0.31 secs, Wall_time = 0.31 secs
+Tue Dec 15 17:35:24 2026: Image # 2, module RelateObjects # 9: CPU_time = 0.16 secs, Wall_time = 0.15 secs
+Tue Dec 15 17:35:24 2026: Image # 2, module ExportToSpreadsheet # 10: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+/opt/venv/lib/python3.8/site-packages/numpy/core/fromnumeric.py:3464: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+Progress: 0  % ... Status: 2 - 'Initialisation...'
+Progress: 25 % ... Status:   - 'Launching workflow...'
+{'_parameters': Namespace(cells_mask_suffix='_Cells_Mask', metric_channels='1,2,3', nuclei_mask_suffix='_Nuclei_Mask'), '_flags': {'local': True, 'do_download': False, 'do_upload_annotations': False, 'do_upload_metrics': False, 'do_compute_metrics': False, 'descriptor': '/app/descriptor.json', 'infolder': '/data/in', 'outfolder': '/data/out', 'gtfolder': '/data/gt', 'batch_size': 0, 'batch_id': 0, 'tiling': False, 'tile_width': 256, 'tile_height': 256, 'tile_overlap': 32, 'tilefolder': None}} /app/FullMeasurementsNucleiCell.cppipe /root/standalone/tmp/1797356120891
+Changing setting at index 14: and (file does contain "_Nuclei_Mask") to and (file does contain "_Nuclei_Mask")
+Changing setting at index 26: and (file does contain "_Cells_Mask") to and (file does contain "_Cells_Mask")
+Skipping channel modification since metric_channels is equal to the default value.
+Progress: 100% ... Status: 3 - ''

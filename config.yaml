@@ -1,0 +1,121 @@
+# Bilayers spec of this workflow; the Slurm client reads it directly from the repository (at a release tag).
+# Measurements-Nuclei-CellProfiler (W_Measurements-Nuclei-CellProfiler v1.0.1, a BIAFLOWS workflow):
+# CellProfiler 4.2.6 measures morphology and intensity of nuclei, cells and cytoplasm from an image
+# and its two label masks, all in the input folder. The original BIAFLOWS wrapper runs unchanged
+# (wrapper.py, tool hook); CellProfiler reads TIFF, so OME-Zarr input is converted to TIFF first.
+citations:
+  - name: "Measurements-Nuclei-CellProfiler (W_Measurements-Nuclei-CellProfiler v1.0.1)"
+    doi: ""
+    license: "Apache-2.0"
+    description: "BIAFLOWS workflow by Cellular Imaging Amsterdam UMC (https://github.com/Cellular-Imaging-Amsterdam-UMC/W_Measurements-Nuclei-CellProfiler):
+      a headless CellProfiler pipeline (FullMeasurementsNucleiCell.cppipe) that extracts morphology (area, shape,
+      Zernike and advanced features) and per-channel intensity measurements of every nucleus, cell and cytoplasm
+      (cell minus nucleus) from 2D images with pre-segmented nuclei and cell masks, written as CSV tables."
+  - name: "CellProfiler 4.2.6"
+    doi: "10.1186/s12859-021-04344-9"
+    license: "BSD-3-Clause"
+    description: "CellProfiler 4: improvements in speed, utility and usability. Stirling DR, Swain-Bowden MJ,
+      Lucas AM, Carpenter AE, Cimini BA, Goodman A. BMC Bioinformatics 22, 433 (2021). https://cellprofiler.org"
+
+docker_image:
+  org: cellularimagingcf
+  name: bilayers_measurements-nuclei-cellprofiler
+  tag: "v1.0.0"
+  platform: "linux/amd64"
+
+algorithm_folder_name: "Measurements-Nuclei-CellProfiler"
+
+exec_function:
+  name: "generate_cli_command"
+  # the original BIAFLOWS wrapper inside the container, with CellProfiler's Python; wrapper.py
+  # (the entrypoint) calls it BIAFLOWS-style (--infolder --outfolder --gtfolder --local -nmc --<name> <value>)
+  cli_command: "/opt/venv/bin/python /app/biaflows/wrapper.py --descriptor /app/biaflows/descriptor.json"
+  hidden_args:
+
+inputs:
+  - name: infolder
+    type: image
+    label: "Images and masks"
+    subtype:
+      - color
+      - grayscale
+      - label
+    description: "Folder with the 2D images to measure and, for each image, its nuclei mask and cell mask: label
+      images (one integer value per object) named like the image plus the nuclei or cells suffix (e.g. a.tif,
+      a_Nuclei_Mask.tif, a_Cells_Mask.tif). Images are matched to masks by sorted file name."
+    cli_tag: "--infolder"
+    cli_order: 1
+    default: "directory"
+    optional: False
+    format:
+      - tiff
+    folder_name: "/data/in"
+    file_count: multiple
+    unique_string:
+      - "*"
+    section_id: "inputs"
+    mode: "beginner"
+    depth: False
+    timepoints: False
+    tiled: False
+    pyramidal: False
+
+outputs:
+  - name: outfolder
+    type: measurement
+    label: "Measurement tables"
+    description: "CSV tables from CellProfiler: Nuclei.csv, Cells.csv and Cytoplasm.csv (one row per object),
+      Image.csv (one row per image, with object counts and per-image means) and Experiment.csv (run metadata),
+      each with a first '# header' row of OMERO.table column types; plus the CellProfiler pipeline that ran
+      (FullMeasurementsNucleiCell_<timestamp>.cppipe)."
+    cli_tag: "--outfolder"
+    cli_order: 2
+    default: "directory"
+    optional: False
+    format:
+      - csv
+    folder_name: "/data/out"
+    file_count: multiple
+    unique_string:
+      - "*.csv"
+    section_id: "outputs"
+    mode: "beginner"
+
+parameters:
+  - name: nuclei_mask_suffix
+    type: textbox
+    label: "Suffix for Nuclei Mask"
+    description: "File name suffix of the nuclei mask (label image) of each image, e.g. _Nuclei_Mask for
+      a_Nuclei_Mask.tif. Must contain the word Mask: the pipeline treats files without Mask in their name as
+      the images to measure."
+    default: "_Nuclei_Mask"
+    cli_tag: "--nuclei_mask_suffix"
+    cli_order: 10
+    optional: False
+    section_id: "parameters"
+    mode: "beginner"
+  - name: cells_mask_suffix
+    type: textbox
+    label: "Suffix for Cells Mask"
+    description: "File name suffix of the cell mask (label image) of each image, e.g. _Cells_Mask for
+      a_Cells_Mask.tif. Must contain the word Mask (see the nuclei suffix)."
+    default: "_Cells_Mask"
+    cli_tag: "--cells_mask_suffix"
+    cli_order: 11
+    optional: False
+    section_id: "parameters"
+    mode: "beginner"
+  - name: metric_channels
+    type: textbox
+    label: "Channels to measure"
+    description: "Comma-separated channels (1-based) of the image to measure intensities in, e.g. 1,2,3 for an
+      RGB or 3-channel image, 1 for a single-channel image, 1,2,3,4 for four channels. Each becomes
+      Channel<n> in the column names."
+    default: "1,2,3"
+    cli_tag: "--metric_channels"
+    cli_order: 12
+    optional: False
+    section_id: "parameters"
+    mode: "beginner"
+
+display_only:
