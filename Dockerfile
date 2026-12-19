@@ -22,7 +22,7 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python
 COPY bilayers-overrides.txt /opt/bilayers-overrides.txt
 # Resolved with wheels only (the template and bilayers-schema, pure Python from git, are then built).
 RUN python -m pip install uv==0.11.6 && uv venv /opt/bilayers --python 3.12 \
-    && echo "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.2.1" \
+    && echo "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.3.0" \
        | uv pip compile --no-cache --python /opt/bilayers/bin/python --only-binary :all: --override /opt/bilayers-overrides.txt \
          -o /opt/bilayers-requirements.txt - \
     && uv pip install --no-cache --python /opt/bilayers/bin/python --no-deps -r /opt/bilayers-requirements.txt \

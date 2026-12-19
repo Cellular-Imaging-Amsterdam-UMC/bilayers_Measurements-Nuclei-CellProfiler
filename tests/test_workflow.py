@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config.yaml"
 DOCKERFILE = ROOT / "Dockerfile"
 DATA = Path(__file__).parent / "data"
-TEMPLATE_TAG = "v0.2.1"
+TEMPLATE_TAG = "v0.3.0"
 # Image.csv columns that change from run to run (timing) or with where and how the files were stored
 # (also ObjectsPathName_ etc. of the masks; ImageSet_ImageSet encodes the file locations)
 RUN_DEPENDENT = ("ExecutionTime_", "PathName_", "URL_", "FileName_", "MD5Digest_", "ImageSet_")
